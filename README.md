@@ -6,7 +6,7 @@
 
 <picture>
   <source media="(max-width: 700px)" srcset="./assets/note-small.svg">
-  <img src="./assets/note.svg" width="100%" alt="Hi, I’m MilkteaDoll! · 一只喜欢冒险岛的普通玩家 · 靠奶茶和好奇心写点小工具 · 偶尔修修 Bug，偶尔也造一个">
+  <img src="./assets/note.svg" width="100%" alt="Hi, I’m MilkteaDoll! · 一个玩枫谷的玩家 · 靠奶茶和好奇心写点小工具 · 偶尔修修 Bug，偶尔也造一个 · 一个bug是bug，数个bug是work">
 </picture>
 
 ## 🎮 Tech Stack
@@ -18,7 +18,7 @@
 <a href="https://github.com/MilkteaDoll/msbao">
 <picture>
   <source media="(max-width: 700px)" srcset="./assets/maple-small.svg">
-  <img src="./assets/maple.svg" width="100%" alt="msbao · 给冒险岛玩家写的 Koishi 插件。在群里查装备，看看这周涨了多少经验。">
+  <img src="./assets/maple.svg" width="100%" alt="msbao · 随缘更新 · 一个枫之谷群友查岗插件。今天有没有好好练级？让我看看谁才是好枫宝！">
 </picture>
 </a>
 

@@ -44,6 +44,36 @@ function pixel(s,x,y,width,logo=false){
 }
 const heart='<path d="M1 1h3v1h1V1h3v1h1v3H8v1H7v1H6v1H5v1H4V8H3V7H2V6H1V5H0V2h1z" fill="#ff79aa" stroke="#b7447e" stroke-width=".45"/><path d="M1 2h2v1H2v1H1z" fill="white"/>'
 const petal='<path d="M0 4h2V2h2V0h6v4H8v2H6v2H0z" fill="#ffd8eb" stroke="#f17eaa" stroke-width="1.2"/>'
+// One clip and caret per phrase so the cursor follows both Latin and CJK lettering.
+function typewriter(){
+ const period=5, duration=copy.banner.length*period, end=100/copy.banner.length
+ const frames=copy.banner.map((phrase,i)=>{
+  const n=[...phrase].length
+  const latin=/^[\x00-\x7f]+$/.test(phrase)
+  const width=Math.min(388,Math.round(n*(latin?15:26)))
+  const timing=`${duration}s linear ${i*period-1.3}s infinite`
+  return `<g class="phrase" style="animation:show ${timing};--advance:${width}px;--letters:${n}">
+   <rect width="${width+47}" height="45" rx="8" fill="#fffbff" opacity=".91"/>
+   <clipPath id="type${i}"><rect x="12" width="${width+4}" height="45" style="animation:typing ${timing}"/></clipPath>
+   <g clip-path="url(#type${i})">${txt(14,32,latin?25:26,phrase,`class="${latin?'type':'type cn'}" textLength="${width}" lengthAdjust="spacingAndGlyphs"`)}</g>
+   <g style="animation:caret ${timing};transform:translateX(${width}px)"><path d="M18 33h15" stroke="#ce5084" stroke-width="4" style="animation:glow .95s infinite"/></g>
+  </g>`
+ })
+ return `<style>
+ .phrase{opacity:0}.phrase:first-of-type{opacity:1}
+ .type{fill:#471b4a;font-weight:700;font-family:monospace}
+ .type.cn{font-family:"PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif}
+ @keyframes show{0%,${end-.01}%{opacity:1}${end}%,100%{opacity:0}}
+ @keyframes typing{
+   0%{width:0;animation-timing-function:steps(var(--letters))}
+   ${end*.23}%,${end*.86}%{width:calc(var(--advance) + 4px);animation-timing-function:steps(var(--letters))}
+   ${end}%,100%{width:0}}
+ @keyframes caret{
+   0%{transform:translateX(0);animation-timing-function:steps(var(--letters))}
+   ${end*.23}%,${end*.86}%{transform:translateX(var(--advance));animation-timing-function:steps(var(--letters))}
+   ${end}%,100%{transform:translateX(0)}}
+ </style>${frames.join('\n')}`
+}
 function banner(m){
  const h=m?415:320, w=960
  const sky=i=>art('sky'+i,0,0,w,h,'preserveAspectRatio="xMidYMid slice" class="sky'+i+'"')
@@ -54,21 +84,11 @@ function banner(m){
  out(m?'room-small':'room',w,h,title,`<style>
  .sky1{display:none}@media(prefers-color-scheme:dark){.sky0{display:none}.sky1{display:inline}}
  @keyframes fall{0%{transform:translate(0,-24px)}45%{transform:translate(-72px,${h/2}px) rotate(100deg)}100%{transform:translate(-25px,${h+30}px) rotate(265deg)}}
- .type{fill:#471b4a;font-weight:700;font-family:monospace}
- @keyframes typing{0%,36%{width:255px}46%,50%{width:0}60%,86%{width:255px}96%{width:0}100%{width:255px}}
- @keyframes hello{0%,47%,100%{opacity:1}48%,98%{opacity:0}}
- @keyframes nihao{0%,47%,100%{opacity:0}48%,98%{opacity:1}}
- .en{animation:hello 12s steps(1) infinite}.cn{opacity:0;animation:nihao 12s steps(1) infinite}
- #reveal{animation:typing 12s steps(14) infinite}
  </style>
  <clipPath id="edge"><rect width="960" height="${h}" rx="10"/></clipPath>
  <g clip-path="url(#edge)">${sky(0)}${sky(1)}${flowers}
  ${pixel(title,x,y,sz,true)}
- ${group(x,y+sz*.197,m?1.34:1,`<rect width="255" height="45" rx="8" fill="#fffbff" opacity=".88"/>
- <clipPath id="clip"><rect id="reveal" width="255" height="45"/></clipPath>
- <g clip-path="url(#clip)" class="en">${txt(14,32,27,'Hello, world!','class="type"')}</g>
- <g class="cn" clip-path="url(#clip)">${txt(18,32,25,'今天也要开心呀','style="fill:#612046;font-weight:bold"')}</g>
- <path d="M226 33h16" stroke="#ce5084" stroke-width="4" style="animation:glow .95s infinite"/>`)}
+ ${group(x,y+sz*.197,m?1.24:1,typewriter())}
  ${[ [95,83],[489,61],[910,223],[630,103],[471,244]].map(([a,b],i)=>group(a,b,1,`<path d="M0 -12L2 -2L10 0L2 2L0 12L-2 2L-10 0L-2 -2Z" fill="white" style="animation:glow 2.6s -${i*.4}s infinite"/>`)).join('')}
  </g>`)
 }
@@ -79,32 +99,54 @@ function tape(x,y,angle,blue){
  return `<g transform="translate(${x} ${y}) rotate(${angle})"><rect width="110" height="33" fill="${blue?'#8fb6f9':'#ff98ba'}" opacity=".94"/>
  ${blue?Array.from({length:12},(_,i)=>`<circle cx="${7+i%6*17+Math.floor(i/6)*5}" cy="${9+Math.floor(i/6)*15}" r="3.6" fill="#ecf9ff"/>`).join(''):'<path stroke="white" stroke-width="7" opacity=".52" d="M0 8h110M0 24h110M6 0v33m16 0V0m16 0v33m16 0V0m16 0v33m16 0V0m16 0v33"/>'}</g>`
 }
+const bug='<g stroke="#824570" stroke-width="1.7" stroke-linecap="round"><path fill="none" d="M9 6 6 2m9 4 3-4M2 8l5 3m10 0 5-3M1 14h22M2 21l5-4m10 0 5 4"/><rect x="7" y="4" width="10" height="10" rx="4" fill="#945d89"/><rect x="5" y="9" width="14" height="13" rx="6" fill="#ffa8bd"/><path d="M12 10v11M8 14h1m6 3h1"/></g>'
+const plain = line=>line.replace(/~~(.+?)~~/g,'')
+const noteAlt = [copy.greeting,...copy.lines.map(plain)].join(' · ')
+const projectAlt = ['msbao', copy.status, copy.project.join('')].join(' · ')
+function noteLine(line,y,size){
+ const marked=line.split('~~')
+ // Use the CJK character grid to draw a pink pen stroke across just the marked text.
+ if(marked.length===3 && /^[\p{Script=Han}]+$/u.test(marked.join(''))){
+  const x=87+[...marked[0]].length*size
+  const w=[...marked[1]].length*size
+  return txt(87,y,size,marked.join(''),'font-weight="500"')+
+   `<path d="M${x-1} ${y-size*.33} q${w*.45} -3 ${w+2} -2" fill="none" stroke="#f05487" stroke-width="3.7" stroke-linecap="round"/>`
+ }
+ const parts=marked.map((s,i)=>i%2
+   ? `<tspan style="text-decoration:line-through;text-decoration-color:#e44b88;text-decoration-thickness:3px">${esc(s)}</tspan>`
+   : esc(s))
+ return `<text x="87" y="${y}" font-size="${size}" font-weight="500">${parts.join('')}</text>`
+}
 function note(m){
- const w=m?600:960,h=m?482:288
+ const w=m?600:960,h=m?488:336
  const first=m?146:139, gap=m?53:51
  const head=m?401:388
- const stickers=[leaf,tea,pad]
- const cat=m?[143,278,328,175]:[563,58,375,201]
- const zzz=[0,1,2].map(i=>txt(0,0,15+4*i,'z',`class="ink" font-weight="bold" transform="translate(${cat[0]+110+16*i} ${cat[1]+48-13*i})" style="animation:glow 3s -${3-i*.5}s infinite"`)).join('')
- out(m?'note-small':'note',w,h,copy.greeting+' '+copy.lines.join(' · '),`
+ const stickers=[leaf,tea,pad,bug]
+ // Leave the illustration area empty on the right (wide) or below (narrow).
+ out(m?'note-small':'note',w,h,noteAlt,`
  <rect x="8" y="31" width="${w-14}" height="${h-36}" rx="21" fill="#f998bd" opacity=".38"/>
  <rect x="4" y="23" width="${w-12}" height="${h-36}" rx="19" class="paper" stroke-width="2"/>
- ${copy.lines.map((line,i)=>`<path class="line" stroke-width="1.6" stroke-dasharray="3 5" d="M25 ${first+12+gap*i}h${w-55}"/>`).join('')}
+ ${copy.lines.map((line,i)=>`<path class="line" stroke-width="1.6" stroke-dasharray="3 5" d="M25 ${first+12+gap*i}h${m?w-55:540}"/>`).join('')}
  ${tape(4,34,-17,false)}${tape(w-111,1,17,true)}
  ${pixel(copy.greeting,60,57,head)}${group(head+81,54,3.6,heart)}
- ${copy.lines.map((line,i)=>group(38,first-24+i*gap,1.19,stickers[i])+txt(87,first+1+i*gap,m?27:25,line,'font-weight="500"')).join('\n')}
- <g class="bob">${art('cat',...cat)}</g>${zzz}
- ${group(cat[0]-23,cat[1]+cat[3]-35,1.8,petal)}${group(cat[0]-45,cat[1]+cat[3]-15,1.3,petal)}`)
+ ${copy.lines.map((line,i)=>group(38,first-24+i*gap,1.19,stickers[i]??heart)+noteLine(line,first+1+i*gap,m?27:25)).join('\n')}`)
+}
+function statusBadge(){
+ const sleep=[0,1,2].map(i=>txt(12+i*10,31-i*6,15+i*2,'z',`font-weight="bold" style="fill:#795395;animation:glow 2.8s -${2.8-i*.4}s infinite"`)).join('')
+ return group(222,31,1,`<rect x="0" y="2" width="162" height="43" rx="11" fill="#c299ce"/>
+ <rect width="162" height="41" rx="10" fill="#f5e5ff" stroke="#d5aadf" stroke-width="1.5"/>
+ ${sleep}${txt(54,29,23,copy.status,'font-weight="bold" style="fill:#724782"')}`)
 }
 function project(m){
  const h=m?252:248,w=m?614:960
- out(m?'maple-small':'maple',w,h,'msbao · '+copy.project.join(''),`
+ out(m?'maple-small':'maple',w,h,projectAlt,`
  <style>.card{fill:#fffafd;stroke:#e6c9da}.link{fill:#3368af}
  @media(prefers-color-scheme:dark){.card{fill:#202139;stroke:#715378}.link{fill:#a9cdff}}</style>
  <rect class="card" x="2" y="14" width="${w-4}" height="${h-36}" rx="16" stroke-width="2"/>
  ${group(33,41,1.32,leaf)}${txt(82,68,37,'msbao','class="link" font-weight="bold"')}
+ ${statusBadge()}
  ${txt(34,111,m?26:24,copy.project[0])}
- ${txt(34,149,m?26:24,copy.project[1])}
+ ${txt(34,149,m?25:24,copy.project[1])}
  <circle cx="44" cy="${h-49}" r="8" fill="#3178c6"/>${txt(63,h-42,m?22:19,'TypeScript')}
  ${m?'':txt(212,h-42,19,'·    Koishi')}
  <g class="bob">${art('tree',...(m?[447,4,155,109]:[598,4,333,234]))}</g>`)
@@ -166,9 +208,9 @@ const pic=(id,title)=>`<picture>
 </picture>`
 const badge=t=>`<img src="./assets/${t.toLowerCase().replaceAll(/[ .]/g,'')}.svg" height="36" alt="${t}">`
 writeFileSync('README.md',`<!-- 修改文字请编辑 profile.json，然后在仓库根目录运行 node scripts/build.mjs -->
-${pic('room','MilkteaDoll · Hello, world!')}
+${pic('room','MilkteaDoll · '+copy.banner[0])}
 
-${pic('note',[copy.greeting,...copy.lines].join(' · '))}
+${pic('note',noteAlt)}
 
 ## 🎮 Tech Stack
 
@@ -177,7 +219,7 @@ ${tools.map(([t])=>badge(t)).join(' ')}
 ## 🍁 Featured Project
 
 <a href="https://github.com/MilkteaDoll/msbao">
-${pic('maple','msbao · '+copy.project.join(''))}
+${pic('maple',projectAlt)}
 </a>
 
 ## 🌸 Contributions
