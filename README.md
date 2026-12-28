@@ -1,32 +1,38 @@
-<p align="center">
-    <a href="https://github.com/MilkteaDoll/MilkteaDoll"><img src="https://img.shields.io/badge/status-updating-brightgreen.svg"></a>
-    <img src="https://visitor-badge.laobi.icu/badge?page_id=MilkteaDoll.MilkteaDoll" alt="visitors"/>   
-</p>
+<!-- 修改文字请编辑 profile.json，然后在仓库根目录运行 node scripts/build.mjs -->
+<picture>
+  <source media="(max-width: 700px)" srcset="./assets/room-small.svg">
+  <img src="./assets/room.svg" width="100%" alt="MilkteaDoll · Hello, world!">
+</picture>
 
+<picture>
+  <source media="(max-width: 700px)" srcset="./assets/note-small.svg">
+  <img src="./assets/note.svg" width="100%" alt="Hi, I’m MilkteaDoll! · 一只喜欢冒险岛的普通玩家 · 靠奶茶和好奇心写点小工具 · 偶尔修修 Bug，偶尔也造一个">
+</picture>
 
+## 🎮 Tech Stack
 
-### 访客数据
-<p align="center">
+<img src="./assets/typescript.svg" height="36" alt="TypeScript"> <img src="./assets/nodejs.svg" height="36" alt="Node.js"> <img src="./assets/koishi.svg" height="36" alt="Koishi"> <img src="./assets/docker.svg" height="36" alt="Docker"> <img src="./assets/git.svg" height="36" alt="Git"> <img src="./assets/vscode.svg" height="36" alt="VS Code">
 
-<!-- ![](https://count.getloli.com/get/@MilkteaDoll?theme=booru-touhoulat) -->
-![](https://count.getloli.com/@MilkteaDoll?name=MilkteaDoll&theme=booru-touhoulat&padding=7&offset=0&align=center&scale=1&pixelated=1&darkmode=0)
-</p>
+## 🍁 Featured Project
 
-</br>
+<a href="https://github.com/MilkteaDoll/msbao">
+<picture>
+  <source media="(max-width: 700px)" srcset="./assets/maple-small.svg">
+  <img src="./assets/maple.svg" width="100%" alt="msbao · 给冒险岛玩家写的 Koishi 插件。在群里查装备，看看这周涨了多少经验。">
+</picture>
+</a>
 
-[MIT](LICENSE)
+## 🌸 Contributions
 
-<!--
-**MilkteaDoll/MilkteaDoll** is a ✨ _special_ ✨ repository because its `README.md` (this file) appears on your GitHub profile.
+<img src="./assets/garden.svg" width="100%" alt="2025-12-28 – 2026-12-28 · 27 contributions">
 
-Here are some ideas to get you started:
+<sub>2025-12-28 – 2026-12-28 · 27 contributions</sub>
 
-- 🔭 I’m currently working on ...
-- 🌱 I’m currently learning ...
-- 👯 I’m looking to collaborate on ...
-- 🤔 I’m looking for help with ...
-- 💬 Ask me about ...
-- 📫 How to reach me: ...
-- 😄 Pronouns: ...
-- ⚡ Fun fact: ...
--->
+<details>
+<summary>🐾 访客足迹 · Visitors</summary>
+
+<img src="https://count.getloli.com/@MilkteaDoll?name=MilkteaDoll&amp;theme=booru-touhoulat&amp;padding=7&amp;offset=0&amp;align=center&amp;scale=1&amp;pixelated=1&amp;darkmode=0" alt="访客计数">
+
+</details>
+
+<img src="./assets/footer.svg" width="100%" alt="Made with milk tea &amp; curiosity ♡">

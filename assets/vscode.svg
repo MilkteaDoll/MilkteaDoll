@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120.39999999999999" height="42" viewBox="0 0 120.39999999999999 42" role="img">
+<title>VS Code</title>
+<style>
+text{font-family:"Trebuchet MS","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#442642}
+.ink{fill:#8f295c}.line{stroke:#f2aec3}.paper{fill:#fffaf1;stroke:#dc92a3}
+@media(prefers-color-scheme:dark){text{fill:#fff3fc}.ink{fill:#ffb6d9}.line{stroke:#96648d}.paper{fill:#29233f;stroke:#b28bba}}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes glow{0%,100%{opacity:.2}50%{opacity:1}}
+.bob{animation:float 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="100%" height="42" rx="8" fill="#e3ebff"/><g transform="translate(10 9) scale(1)"><path fill="#358ada" d="M1 6l3-2 14 11V0l5 3v18l-5 3L1 9zm0 12v-3L18 0v7L4 20z"/></g><text x="41" y="27" font-size="16" style="fill:#302537;font-weight:bold">VS Code</text>
+</svg>

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="80" viewBox="0 0 960 80" role="img">
+<title>Made with milk tea &amp; curiosity</title>
+<style>
+text{font-family:"Trebuchet MS","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#442642}
+.ink{fill:#8f295c}.line{stroke:#f2aec3}.paper{fill:#fffaf1;stroke:#dc92a3}
+@media(prefers-color-scheme:dark){text{fill:#fff3fc}.ink{fill:#ffb6d9}.line{stroke:#96648d}.paper{fill:#29233f;stroke:#b28bba}}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes glow{0%,100%{opacity:.2}50%{opacity:1}}
+.bob{animation:float 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<path fill="#ffd5eb" d="M0 18h32v8h13v10h22v10h27V36h30v12h24v14h39v9h39v9H0z"/><path fill="#f5a5c7" d="M0 48h25v-8h15v20h37v8h30v-9h30v14h40v7H0z"/><g transform="translate(55 13) scale(1)"><path d="M0 4h2V2h2V0h6v4H8v2H6v2H0z" fill="#ffd8eb" stroke="#f17eaa" stroke-width="1.2"/></g><g transform="translate(154 31) scale(1.2)"><path d="M0 4h2V2h2V0h6v4H8v2H6v2H0z" fill="#ffd8eb" stroke="#f17eaa" stroke-width="1.2"/></g><g transform="translate(960) scale(-1 1)"><path fill="#ffd5eb" d="M0 18h32v8h13v10h22v10h27V36h30v12h24v14h39v9h39v9H0z"/><path fill="#f5a5c7" d="M0 48h25v-8h15v20h37v8h30v-9h30v14h40v7H0z"/><g transform="translate(55 13) scale(1)"><path d="M0 4h2V2h2V0h6v4H8v2H6v2H0z" fill="#ffd8eb" stroke="#f17eaa" stroke-width="1.2"/></g><g transform="translate(154 31) scale(1.2)"><path d="M0 4h2V2h2V0h6v4H8v2H6v2H0z" fill="#ffd8eb" stroke="#f17eaa" stroke-width="1.2"/></g></g><text x="465" y="51" font-size="24" class="ink" font-weight="bold" text-anchor="middle">Made with milk tea &amp; curiosity</text><g transform="translate(670 30) scale(2.5)"><path d="M1 1h3v1h1V1h3v1h1v3H8v1H7v1H6v1H5v1H4V8H3V7H2V6H1V5H0V2h1z" fill="#ff79aa" stroke="#b7447e" stroke-width=".45"/><path d="M1 2h2v1H2v1H1z" fill="white"/></g>
+</svg>
