@@ -1,0 +1,27 @@
+{
+  "greeting": "Hi, I’m MilkteaDoll!",
+  "banner": [
+    "Hello, world!",
+    "能跑就行，别乱动它！",
+    "It works. Don't touch it.",
+    "代码和我，总得有一个能跑。"
+  ],
+  "lines": [
+    "一个玩枫谷的~~冒批~~玩家",
+    "靠奶茶和好奇心写点小工具",
+    "偶尔修修 Bug，偶尔也造一个",
+    "一个bug是bug，数个bug是work"
+  ],
+  "status": "随缘更新",
+  "project": [
+    "一个枫之谷群友查岗插件。",
+    "今天有没有好好练级？让我看看谁才是好枫宝！"
+  ],
+  "signature": "Made with milk tea & curiosity",
+  "character": {
+    "name": "浠織",
+    "level": 298,
+    "world": "殺人鯨",
+    "guild": "水墨雲煙"
+  }
+}

@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="111.19999999999999" height="42" viewBox="0 0 111.19999999999999 42" role="img">
+<title>Koishi</title>
+<style>
+text{font-family:"Trebuchet MS","PingFang SC","Microsoft YaHei","Noto Sans CJK SC",sans-serif;fill:#442642}
+.ink{fill:#8f295c}.line{stroke:#f2aec3}.paper{fill:#fffaf1;stroke:#dc92a3}
+@media(prefers-color-scheme:dark){text{fill:#fff3fc}.ink{fill:#ffb6d9}.line{stroke:#96648d}.paper{fill:#29233f;stroke:#b28bba}}
+@keyframes float{50%{transform:translateY(-6px)}}
+@keyframes glow{0%,100%{opacity:.2}50%{opacity:1}}
+.bob{animation:float 4s ease-in-out infinite}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect width="100%" height="42" rx="8" fill="#f1e6ff"/><g transform="translate(10 9) scale(1)"><path fill="#9558da" d="M3 3Q7 5 9 7H15L21 3V10Q29 24 12 24Q-4 24 3 10Z"/><ellipse cx="12" cy="16" rx="8" ry="5" fill="#fff"/><path stroke="#985fcf" stroke-width="2" d="M9 14v3M15 14v3"/></g><text x="41" y="27" font-size="16" style="fill:#302537;font-weight:bold">Koishi</text>
+</svg>
