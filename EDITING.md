@@ -31,8 +31,12 @@
 
 ## 贡献日历
 
-初始快照取自 GitHub 公开主页。按周排列，星期日为每列第一格，蛇的路线经过有贡献的日期。日期下方标明统计区间。
+每天台北时间 08:17 左右，[Refresh contributions](https://github.com/MilkteaDoll/MilkteaDoll/actions/workflows/contributions.yml) 会从 GitHub 读取近一年的贡献日历，更新统计区间、贡献总数、格子颜色和贪吃蛇路线。实际运行时间可能因排队推迟。统计以 GitHub 返回的贡献为准。
 
-如需刷新，在已登录的 GitHub CLI 环境运行 `node scripts/refresh.mjs`。请先检查生成的 `scripts/calendar.json` 是否符合希望公开的范围，特别是账号开启了私人贡献统计时。预览分支没有定时任务。
+手动刷新时，打开上面的工作流，点击 **Run workflow**，选择 `main`，再点击 **Run workflow**。看到绿色对勾后刷新主页即可。
+
+统计区间每天滚动，即使总数不变也可能产生一次机器人提交。同一天重复刷新，生成内容完全相同时会跳过提交。获取失败时保留上次成功的版本。
+
+本地也可在已登录的 GitHub CLI 环境运行 `node scripts/refresh.mjs`。提交前请检查 `scripts/calendar.json` 中的每日汇总是否适合公开。
 
 访客计数沿用原来的外部服务，收在折叠栏内。页面其余图片都在本仓库。
