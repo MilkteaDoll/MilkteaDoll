@@ -1,6 +1,17 @@
 # 更新主页
 
-在仓库根目录编辑 [profile.json](profile.json)。改完后用 Node.js 20 或更新版本运行 `node scripts/build.mjs`，不需要安装依赖。把 JSON、README 和变动的 SVG 一起提交到正在编辑的分支。命令本身不会推送代码。
+## 在 GitHub 网页换图
+
+1. 打开准备更新的分支，进入 [art 文件夹](art/)。预览期间选择 `profile-redesign`。
+2. 把新的透明 PNG 命名为 `character.png`。选择 **Add file → Upload files**，上传同名文件。
+3. 确认路径为 `art/character.png`，选择直接提交到当前分支，点击 **Commit changes**。
+4. 在 [Actions](https://github.com/MilkteaDoll/MilkteaDoll/actions) 查看 **Rebuild profile**。出现绿色对勾后，刷新当前分支的 README，查看电脑和手机两版便签。
+
+工作流只写回触发它的分支，不创建 PR、不合并。预览分支不会改变正式主页。将来工作流进入 `main` 后，在 `main` 上换图才会更新正式主页。生成内容没有变化时不会多一次提交。
+
+## 修改文字
+
+编辑 [profile.json](profile.json) 并提交，也会触发自动生成。直接修改 README 或 SVG 会在下次构建时被覆盖。
 
 | 字段 | 显示位置 |
 | --- | --- |
@@ -12,11 +23,11 @@
 | signature | 页脚短句 |
 | character | 角色名称、等级、区服和公会。保留游戏内的繁体字 |
 
-手机窄屏和桌面版共用文案。README 里的图片会嵌入 art 目录下的原画，所以只替换原画后还要重新运行生成命令。
+手机窄屏和桌面版共用文案。想在本地预览时，可用 Node.js 20 或更新版本在仓库根目录执行 `node scripts/build.mjs`，无需安装依赖。
 
 ## 角色卡
 
-角色资料来自 NEXON Open API 的台服角色快照，页面不会联网查询角色。更新时只修改 `profile.json` 中的 `character`，如有换装再替换 `art/character.png`。现用原图是 112 × 240 的透明 PNG，人物脚底约在第 216 行，以便完整显示高帽。重新生成后检查两种尺寸的便签。请勿提交原始查询文件或密钥。
+角色资料来自 NEXON Open API 的台服角色快照，页面不会联网查询角色。只换图时，等级、区服和公会会保留。改资料请编辑 `profile.json` 中的 `character`。支持 112 × 240 和 96 × 96 的透明角色图，其他尺寸建议裁掉脚下多余的透明边缘。请勿提交原始查询文件或密钥。
 
 ## 贡献日历
 

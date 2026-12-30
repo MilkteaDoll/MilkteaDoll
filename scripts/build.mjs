@@ -121,7 +121,17 @@ function noteLine(line,y,size){
 // Static portrait from the supplied character record. Keep the original pixels
 // in both notes and use only the fields intended for the public profile.
 function characterCard(m){
- const png=readFileSync('art/character.png').toString('base64')
+ const portrait=readFileSync('art/character.png')
+ if(portrait.length<33 || portrait.toString('hex',0,8)!=='89504e470d0a1a0a'){
+  throw new Error('请上传 PNG 格式的 art/character.png')
+ }
+ const png=portrait.toString('base64')
+ const width=portrait.readUInt32BE(16), height=portrait.readUInt32BE(20)
+ if(!width || !height) throw new Error('角色图片尺寸无效')
+ // Align both square portraits and tall exports to the grass instead of centering them vertically.
+ const scale=Math.min(140/width,300/height)
+ const feet=width===112 && height===240 ? 218 : width===96 && height===96 ? 88 : height
+ const top=Math.round(250-feet*scale)
  const pin='<path fill="#ff90ac" stroke="#ab4672" stroke-width="1.5" d="M8 1h8v2h4v4h2v7h-3v3h-3v3h-2v3h-4v-3H8v-3H5v-3H2V7h2V3h4z"/><path fill="#fff6e6" d="M9 7h6v6H9z"/>'
  const crest='<path fill="#b0a3ee" stroke="#695697" stroke-width="1.5" d="M12 1L22 5v9h-2v3h-3v3l-5 3-5-3v-3H4v-3H2V5z"/><path fill="#fff5bd" d="m12 5 2 4 5 1-4 3 .8 4.5-3.8-2.3-4 2.3 1-4.5-4-3 5-1z"/>'
  const meadow=group(11,245,2,`
@@ -137,7 +147,7 @@ function characterCard(m){
  return group(m?87:562,m?333:37,m?1.15:0.97,`
   ${stars}${group(17,198,1.5,petal)}${group(139,87,1.3,petal)}
   ${meadow}
-  <image x="10" y="-22" width="140" height="300" style="image-rendering:pixelated" href="data:image/png;base64,${png}"/>
+  <image x="10" y="${top}" width="140" height="${height*scale}" preserveAspectRatio="xMidYMax meet" style="image-rendering:pixelated" href="data:image/png;base64,${png}"/>
   <g transform="translate(169 0)">
    ${txt(0,100,35,name,'class="ink" font-weight="bold"')}
    <rect x="86" y="69" width="102" height="38" rx="11" fill="#fbdcec" stroke="#eb94b7" stroke-width="1.5"/>
@@ -237,7 +247,7 @@ const pic=(id,title)=>`<picture>
   <img src="./assets/${id}.svg" width="100%" alt="${esc(title)}">
 </picture>`
 const badge=t=>`<img src="./assets/${t.toLowerCase().replaceAll(/[ .]/g,'')}.svg" height="36" alt="${t}">`
-writeFileSync('README.md',`<!-- 修改文字请编辑 profile.json，然后在仓库根目录运行 node scripts/build.mjs -->
+writeFileSync('README.md',`<!-- 编辑 profile.json 或替换 art/character.png 后，GitHub Actions 会在同一分支自动生成本文件和 SVG。详见 EDITING.md。 -->
 ${pic('room','MilkteaDoll · '+copy.banner[0])}
 
 ${pic('note',noteAlt)}
