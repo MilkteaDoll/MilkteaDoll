@@ -1,0 +1,49 @@
+name: Refresh contributions
+
+on:
+  schedule:
+    - cron: '17 0 * * *' # 08:17 in Taipei (UTC+8)
+  workflow_dispatch:
+  # Refresh on installation and when this sync logic changes.
+  push:
+    branches: [main]
+    paths:
+      - '.github/workflows/contributions.yml'
+      - 'scripts/refresh.mjs'
+
+permissions:
+  contents: write
+
+# Serialize with the existing image and text builds on the same branch.
+concurrency:
+  group: rebuild-profile-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6
+        with:
+          ref: main
+      - uses: actions/setup-node@249970729cb0ef3589644e2896645e5dc5ba9c38 # v6
+        with:
+          node-version: '24'
+      - name: Fetch the GitHub contribution calendar and redraw the garden
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/refresh.mjs
+      - name: Publish the calendar if it changed
+        run: |
+          python3 -c "import xml.etree.ElementTree as ET; ET.parse('assets/garden.svg')"
+          git add -- scripts/calendar.json assets/garden.svg README.md
+          if git diff --cached --quiet; then
+            echo "Contribution calendar is already up to date."
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m 'Refresh profile contribution calendar'
+          git push origin HEAD:refs/heads/main
