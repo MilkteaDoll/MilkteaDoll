@@ -101,7 +101,8 @@ function tape(x,y,angle,blue){
 }
 const bug='<g stroke="#824570" stroke-width="1.7" stroke-linecap="round"><path fill="none" d="M9 6 6 2m9 4 3-4M2 8l5 3m10 0 5-3M1 14h22M2 21l5-4m10 0 5 4"/><rect x="7" y="4" width="10" height="10" rx="4" fill="#945d89"/><rect x="5" y="9" width="14" height="13" rx="6" fill="#ffa8bd"/><path d="M12 10v11M8 14h1m6 3h1"/></g>'
 const plain = line=>line.replace(/~~(.+?)~~/g,'')
-const noteAlt = [copy.greeting,...copy.lines.map(plain)].join(' · ')
+const {name,level,world,guild}=copy.character
+const noteAlt = [copy.greeting,...copy.lines.map(plain),`${name} Lv.${level}`,`区服 ${world}`,`公会 ${guild}`].join(' · ')
 const projectAlt = ['msbao', copy.status, copy.project.join('')].join(' · ')
 function noteLine(line,y,size){
  const marked=line.split('~~')
@@ -117,19 +118,48 @@ function noteLine(line,y,size){
    : esc(s))
  return `<text x="87" y="${y}" font-size="${size}" font-weight="500">${parts.join('')}</text>`
 }
+// Static portrait from the supplied character record. Keep the original pixels
+// in both notes and use only the fields intended for the public profile.
+function characterCard(m){
+ const png=readFileSync('art/character.png').toString('base64')
+ const pin='<path fill="#ff90ac" stroke="#ab4672" stroke-width="1.5" d="M8 1h8v2h4v4h2v7h-3v3h-3v3h-2v3h-4v-3H8v-3H5v-3H2V7h2V3h4z"/><path fill="#fff6e6" d="M9 7h6v6H9z"/>'
+ const crest='<path fill="#b0a3ee" stroke="#695697" stroke-width="1.5" d="M12 1L22 5v9h-2v3h-3v3l-5 3-5-3v-3H4v-3H2V5z"/><path fill="#fff5bd" d="m12 5 2 4 5 1-4 3 .8 4.5-3.8-2.3-4 2.3 1-4.5-4-3 5-1z"/>'
+ const meadow=group(11,245,2,`
+  <path fill="#8a5977" d="M0 4h4V1h61v3h5v6h-6v3H54v2H43v4H30v-2H15v-3H8v-3H0z"/>
+  <path fill="#de9c99" d="M4 7h61v2h-3v2H52v2H41v4H31v-2H17v-3H9v-2H4z"/>
+  <path fill="#715e71" d="M22 11h4v2h-4zm13 3h3v2h-3zm12-5h4v2h-4z"/>
+  <path fill="#5e9c7d" d="M0 4h4V1h61v3h5v4H58v2H46V8H31v3h-8V8H0z"/>
+  <path fill="#bfe18e" d="M2 4h5V2h56v2h5v2H50V5H35v2H14V6H2z"/>
+  <path fill="#ff92b7" stroke="#af5375" stroke-width=".65" d="M6 0h2v-2h2v2h2v2h-2v2H8V2H6zm51-1h2v-2h2v2h2v2h-2v2h-2V1h-2z"/>
+  <path fill="#fff6a5" d="M8 0h2v2H8zm51-1h2v2h-2z"/>`)
+ const stars=[[13,91],[139,165],[134,44],[29,154]].map(([x,y],i)=>group(x,y,i%2?.8:1,
+  `<path d="M-2 -8h4v6h6v4H2v6h-4V2h-6v-4h6z" fill="#efac53" style="animation:glow 3s -${i*.67}s infinite"/>`)).join('')
+ return group(m?87:562,m?333:37,m?1.15:0.97,`
+  ${stars}${group(17,198,1.5,petal)}${group(139,87,1.3,petal)}
+  ${meadow}
+  <image x="10" y="-22" width="140" height="300" style="image-rendering:pixelated" href="data:image/png;base64,${png}"/>
+  <g transform="translate(169 0)">
+   ${txt(0,100,35,name,'class="ink" font-weight="bold"')}
+   <rect x="86" y="69" width="102" height="38" rx="11" fill="#fbdcec" stroke="#eb94b7" stroke-width="1.5"/>
+   ${txt(137,96,22,'Lv.'+level,'text-anchor="middle" font-weight="700" style="fill:#88385e"')}
+   <path d="M0 126h185" class="line" stroke-width="2" stroke-dasharray="4 5"/>
+   ${group(0,147,1.15,pin)}${txt(43,171,27,world,'font-weight="500"')}
+   ${group(0,197,1.15,crest)}${txt(43,221,27,guild,'font-weight="500"')}
+  </g>`)
+}
 function note(m){
- const w=m?600:960,h=m?488:336
+ const w=m?600:960,h=m?686:336
  const first=m?146:139, gap=m?53:51
  const head=m?401:388
  const stickers=[leaf,tea,pad,bug]
- // Leave the illustration area empty on the right (wide) or below (narrow).
  out(m?'note-small':'note',w,h,noteAlt,`
  <rect x="8" y="31" width="${w-14}" height="${h-36}" rx="21" fill="#f998bd" opacity=".38"/>
  <rect x="4" y="23" width="${w-12}" height="${h-36}" rx="19" class="paper" stroke-width="2"/>
  ${copy.lines.map((line,i)=>`<path class="line" stroke-width="1.6" stroke-dasharray="3 5" d="M25 ${first+12+gap*i}h${m?w-55:540}"/>`).join('')}
  ${tape(4,34,-17,false)}${tape(w-111,1,17,true)}
  ${pixel(copy.greeting,60,57,head)}${group(head+81,54,3.6,heart)}
- ${copy.lines.map((line,i)=>group(38,first-24+i*gap,1.19,stickers[i]??heart)+noteLine(line,first+1+i*gap,m?27:25)).join('\n')}`)
+ ${copy.lines.map((line,i)=>group(38,first-24+i*gap,1.19,stickers[i]??heart)+noteLine(line,first+1+i*gap,m?27:25)).join('\n')}
+ ${characterCard(m)}`)
 }
 function statusBadge(){
  const sleep=[0,1,2].map(i=>txt(12+i*10,31-i*6,15+i*2,'z',`font-weight="bold" style="fill:#795395;animation:glow 2.8s -${2.8-i*.4}s infinite"`)).join('')

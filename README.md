@@ -6,7 +6,7 @@
 
 <picture>
   <source media="(max-width: 700px)" srcset="./assets/note-small.svg">
-  <img src="./assets/note.svg" width="100%" alt="Hi, I’m MilkteaDoll! · 一个玩枫谷的玩家 · 靠奶茶和好奇心写点小工具 · 偶尔修修 Bug，偶尔也造一个 · 一个bug是bug，数个bug是work">
+  <img src="./assets/note.svg" width="100%" alt="Hi, I’m MilkteaDoll! · 一个玩枫谷的玩家 · 靠奶茶和好奇心写点小工具 · 偶尔修修 Bug，偶尔也造一个 · 一个bug是bug，数个bug是work · 浠織 Lv.298 · 区服 殺人鯨 · 公会 水墨雲煙">
 </picture>
 
 ## 🎮 Tech Stack

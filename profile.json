@@ -17,5 +17,11 @@
     "一个枫之谷群友查岗插件。",
     "今天有没有好好练级？让我看看谁才是好枫宝！"
   ],
-  "signature": "Made with milk tea & curiosity"
+  "signature": "Made with milk tea & curiosity",
+  "character": {
+    "name": "浠織",
+    "level": 298,
+    "world": "殺人鯨",
+    "guild": "水墨雲煙"
+  }
 }
