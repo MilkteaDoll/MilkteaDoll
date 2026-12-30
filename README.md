@@ -1,4 +1,4 @@
-<!-- 修改文字请编辑 profile.json，然后在仓库根目录运行 node scripts/build.mjs -->
+<!-- 编辑 profile.json 或替换 art/character.png 后，GitHub Actions 会在同一分支自动生成本文件和 SVG。详见 EDITING.md。 -->
 <picture>
   <source media="(max-width: 700px)" srcset="./assets/room-small.svg">
   <img src="./assets/room.svg" width="100%" alt="MilkteaDoll · Hello, world!">
