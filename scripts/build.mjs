@@ -128,13 +128,14 @@ function characterCard(m){
  const png=portrait.toString('base64')
  const width=portrait.readUInt32BE(16), height=portrait.readUInt32BE(20)
  if(!width || !height) throw new Error('角色图片尺寸无效')
- // Align both square portraits and tall exports to the grass instead of centering them vertically.
- const scale=Math.min(140/width,300/height)
- const feet=width===112 && height===240 ? 218 : width===96 && height===96 ? 88 : height
- const top=Math.round(250-feet*scale)
+ // Fit the visible sprite above the grass, accounting for transparent export margins.
+ const [crown,feet]=width===112 && height===240 ? [30,218] : width===96 && height===96 ? [3,88] : [0,height]
+ const scale=Math.min(140/width,132/(feet-crown))
+ const ground=190
+ const top=Math.round(ground-feet*scale)
  const pin='<path fill="#ff90ac" stroke="#ab4672" stroke-width="1.5" d="M8 1h8v2h4v4h2v7h-3v3h-3v3h-2v3h-4v-3H8v-3H5v-3H2V7h2V3h4z"/><path fill="#fff6e6" d="M9 7h6v6H9z"/>'
  const crest='<path fill="#b0a3ee" stroke="#695697" stroke-width="1.5" d="M12 1L22 5v9h-2v3h-3v3l-5 3-5-3v-3H4v-3H2V5z"/><path fill="#fff5bd" d="m12 5 2 4 5 1-4 3 .8 4.5-3.8-2.3-4 2.3 1-4.5-4-3 5-1z"/>'
- const meadow=group(11,245,2,`
+ const meadow=group(11,ground-5,2,`
   <path fill="#8a5977" d="M0 4h4V1h61v3h5v6h-6v3H54v2H43v4H30v-2H15v-3H8v-3H0z"/>
   <path fill="#de9c99" d="M4 7h61v2h-3v2H52v2H41v4H31v-2H17v-3H9v-2H4z"/>
   <path fill="#715e71" d="M22 11h4v2h-4zm13 3h3v2h-3zm12-5h4v2h-4z"/>
@@ -142,10 +143,10 @@ function characterCard(m){
   <path fill="#bfe18e" d="M2 4h5V2h56v2h5v2H50V5H35v2H14V6H2z"/>
   <path fill="#ff92b7" stroke="#af5375" stroke-width=".65" d="M6 0h2v-2h2v2h2v2h-2v2H8V2H6zm51-1h2v-2h2v2h2v2h-2v2h-2V1h-2z"/>
   <path fill="#fff6a5" d="M8 0h2v2H8zm51-1h2v2h-2z"/>`)
- const stars=[[13,91],[139,165],[134,44],[29,154]].map(([x,y],i)=>group(x,y,i%2?.8:1,
+ const stars=[[13,94],[145,130],[130,70],[25,142]].map(([x,y],i)=>group(x,y,i%2?.8:1,
   `<path d="M-2 -8h4v6h6v4H2v6h-4V2h-6v-4h6z" fill="#efac53" style="animation:glow 3s -${i*.67}s infinite"/>`)).join('')
- return group(m?87:562,m?333:37,m?1.15:0.97,`
-  ${stars}${group(17,198,1.5,petal)}${group(139,87,1.3,petal)}
+ return group(m?87:562,m?237:37,m?1.15:0.97,`
+  ${stars}${group(17,164,1.5,petal)}${group(139,99,1.3,petal)}
   ${meadow}
   <image x="10" y="${top}" width="140" height="${height*scale}" preserveAspectRatio="xMidYMax meet" style="image-rendering:pixelated" href="data:image/png;base64,${png}"/>
   <g transform="translate(169 0)">
@@ -158,8 +159,8 @@ function characterCard(m){
   </g>`)
 }
 function note(m){
- const w=m?600:960,h=m?686:336
- const first=m?146:139, gap=m?53:51
+ const w=m?600:960,h=m?532:336
+ const first=m?138:139, gap=m?48:51
  const head=m?401:388
  const stickers=[leaf,tea,pad,bug]
  out(m?'note-small':'note',w,h,noteAlt,`
