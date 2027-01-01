@@ -24,9 +24,9 @@
 
 ## 🌸 Contributions
 
-<img src="./assets/garden.svg" width="100%" alt="2025-12-28 – 2026-12-31 · 34 contributions">
+<img src="./assets/garden.svg" width="100%" alt="2025-12-28 – 2027-01-01 · 34 contributions">
 
-<sub>2025-12-28 – 2026-12-31 · 34 contributions</sub>
+<sub>2025-12-28 – 2027-01-01 · 34 contributions</sub>
 
 <details>
 <summary>🐾 访客足迹 · Visitors</summary>
